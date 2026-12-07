@@ -3,47 +3,80 @@ import TaskList from './TaskList'
 import Footer from './Footer'
 import { useState } from 'react'
 
-function App(){
-  const [tasks, setTasks] = useState([
-    { id: 1, description: "Completed task", editing: false, completed: true, created: new Date(Date.now() - 17 * 60 * 1000) },
-    { id: 2, description: "Editing task", editing: true, completed: false, created: new Date(Date.now() - 5 * 60 * 1000) },
-    { id: 3, description: "Active task", editing: false, completed: false, created: new Date(Date.now() - 5 * 60 * 1000) }, 
-  ])
+const initialTasks = [
+  {
+    id: 1,
+    description: 'Completed task',
+    editing: false,
+    completed: true,
+    created: new Date(Date.now() - 17 * 60 * 1000),
+  },
+  {
+    id: 2,
+    description: 'Editing task',
+    editing: false,
+    completed: false,
+    created: new Date(Date.now() - 5 * 60 * 1000),
+  },
+  {
+    id: 3,
+    description: 'Active task',
+    editing: false,
+    completed: false,
+    created: new Date(Date.now() - 5 * 60 * 1000),
+  },
+]
+
+function App() {
+  const [tasks, setTasks] = useState(initialTasks)
 
   //менять состояние задачи с активной на выполненную.
   const toggleTask = (id) => {
-    setTasks(tasks.map(task => {
-      if (task.id === id) {
-        return { ...task, completed: !task.completed }
-      }
-      return task
-    }))
+    setTasks(
+      tasks.map((task) => {
+        if (task.id === id) {
+          return { ...task, completed: !task.completed }
+        }
+        return task
+      }),
+    )
   }
-// удалять задачу из списка.
+  // удалять задачу из списка.
   const deleteTask = (idToREmove) => {
-    setTasks(tasks.filter(task => task.id !== idToREmove))
+    setTasks(tasks.filter((task) => task.id !== idToREmove))
   }
 
-// открывать задачу на редактирование.
+  // открывать задачу на редактирование.
   const openEditing = (id) => {
-    setTasks(tasks.map(task => {
-      if (task.id === id) {
-        return { ...task, editing: true }
-      }
-      return task
-    }))
+    setTasks(
+      tasks.map((task) => {
+        if (task.id === id) {
+          return { ...task, editing: true }
+        }
+        return task
+      }),
+    )
   }
 
-// сохранять изменения в задаче после редактирования.
-  const saveEditing = (id, newDescription) => {
-    setTasks(tasks.map(task => {
-      if (task.id === id) {
-        return { ...task, editing: false, description: newDescription }
-      }
-      return task
-    }))
+  // сохранять изменения в задаче после редактирования.
+  const handleChange = (event, id) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id ? { ...task, description: event.target.value } : task,
+      ),
+    )
   }
 
+  // скрывать поле по Enter.
+  const handleKeyDown = (event, id) => {
+    if (event.key === 'Enter') {
+      setTasks((prevTasks) =>
+        prevTasks.map((task) =>
+          task.id === id ? { ...task, editing: false } : task,
+        ),
+      )
+    }
+  }
 
   const activeCount = tasks.filter((task) => !task.completed).length
 
@@ -56,7 +89,14 @@ function App(){
 
       <section className="main">
         {/* // отображать список задач. */}
-        <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} onOpenEditing={openEditing} onSave ={saveEditing} />
+        <TaskList
+          tasks={tasks}
+          onToggle={toggleTask}
+          onDelete={deleteTask}
+          onOpenEditing={openEditing}
+          onChange={handleChange}
+          onKeyDown={handleKeyDown}
+        />
 
         <Footer activeCount={activeCount} />
       </section>

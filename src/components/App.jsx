@@ -55,7 +55,7 @@ function App(){
       </header>
 
       <section className="main">
-        // отображать список задач.
+        {/* // отображать список задач. */}
         <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} onOpenEditing={openEditing} onSave ={saveEditing} />
 
         <Footer activeCount={activeCount} />

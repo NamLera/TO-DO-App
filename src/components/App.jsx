@@ -41,6 +41,7 @@ function App() {
       }),
     )
   }
+
   // удалять задачу из списка.
   const deleteTask = (idToREmove) => {
     setTasks(tasks.filter((task) => task.id !== idToREmove))

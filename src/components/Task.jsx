@@ -25,6 +25,7 @@ function Task({
           onChange={() => onToggle(id)}
           checked={completed}
         />
+
         <label>
           <span className="description">{description}</span>
           <span className="created">
@@ -34,6 +35,7 @@ function Task({
             })}
           </span>
         </label>
+
         <button
           className="icon icon-edit"
           onClick={() => onOpenEditing(id)}

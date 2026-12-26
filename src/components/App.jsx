@@ -2,7 +2,7 @@ import NewTaskForm from './NewTaskForm'
 import TaskList from './TaskList'
 import Footer from './Footer'
 import { useState } from 'react'
-import { useTasks } from '../Hook/useTasks'
+import { useTasks } from '../hooks/useTasks'
 
 function App() {
   const [filter, setFilter] = useState('all')

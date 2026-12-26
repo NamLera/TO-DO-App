@@ -6,6 +6,7 @@ function Task({
   editing = false,
   completed = false,
   created,
+
   onToggle,
   onDelete,
   onOpenEditing,

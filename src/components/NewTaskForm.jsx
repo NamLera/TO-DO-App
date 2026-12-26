@@ -19,7 +19,7 @@ function NewTaskForm({ onAdd }) {
       value={text}
       // onChange записывает каждую напечатанную букву обратно.
       onChange={(e) => setText(e.target.value)}
-      onKeyDown={handleKeyDown} //
+      onKeyDown={handleKeyDown}
     />
   )
 }

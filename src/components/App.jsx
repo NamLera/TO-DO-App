@@ -63,7 +63,8 @@ function App() {
       setTasks((prevTasks) =>
         prevTasks.map((task) => {
           if (task.id !== id) return task
-          const description = task.description.trim() //|| task.previousDescription
+          const description =
+            task.description.trim() || task.previousDescription
           return { ...task, description, editing: false }
         }),
       )

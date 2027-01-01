@@ -1,7 +1,7 @@
 import Task from './Task'
 
 function TaskList({
-  tasks,
+  tasks = [],
   onToggle,
   onDelete,
   onOpenEditing,

@@ -32,6 +32,7 @@ function Task({
           <span className="created">
             created{' '}
             {formatDistanceToNow(created, {
+              includeSeconds: true,
               addSuffix: true,
             })}
           </span>
